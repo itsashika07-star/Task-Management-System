@@ -3,15 +3,42 @@ const Task = require("../models/taskModel");
 
 // @desc    Create a new task
 // @route   POST /api/tasks
+// @desc    Create a new task
+// @route   POST /api/tasks
 const createTask = async (req, res) => {
     try {
-        const task = await Task.create(req.body);
+        const { title, description, status, priority, dueDate } = req.body;
+
+        // Check whether title is provided
+        if (!title || !title.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Task title is required"
+            });
+        }
+
+        // Validate due date if provided
+        if (dueDate && isNaN(Date.parse(dueDate))) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid due date"
+            });
+        }
+
+        const task = await Task.create({
+            title,
+            description,
+            status,
+            priority,
+            dueDate
+        });
 
         res.status(201).json({
             success: true,
             message: "Task created successfully",
             data: task
         });
+
     } catch (error) {
         res.status(400).json({
             success: false,
@@ -19,9 +46,6 @@ const createTask = async (req, res) => {
         });
     }
 };
-
-// @desc    Get all tasks with filtering, searching and sorting
-// @route   GET /api/tasks
 const getAllTasks = async (req, res) => {
     try {
         const filter = {};
