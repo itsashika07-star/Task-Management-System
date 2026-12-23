@@ -1,20 +1,19 @@
-# Task Management System
+# Task Management System API
 
-A RESTful API built using Node.js, Express.js, MongoDB, and Mongoose to manage tasks efficiently.
+A RESTful Task Management System API built using Node.js, Express.js, MongoDB and Mongoose.
 
 ## Features
 
-- Create new tasks
+- Create a new task
 - View all tasks
 - View a task by ID
-- Update existing tasks
+- Update task details
 - Delete tasks
 - Filter tasks by status and priority
 - Search tasks by title
-- Sort tasks by creation date and due date
+- Sort tasks by creation date or due date
 - View task statistics
 - Validate task details
-- Handle errors and invalid routes
 
 ## Technologies Used
 
@@ -23,50 +22,30 @@ A RESTful API built using Node.js, Express.js, MongoDB, and Mongoose to manage t
 - MongoDB
 - Mongoose
 - dotenv
-- Nodemon
 - Postman
-
-## Project Structure
-
-task-management-system/
-- config/
-  - db.js
-- models/
-  - taskModel.js
-- controllers/
-  - taskController.js
-- routes/
-  - taskRoutes.js
-- middleware/
-  - errorMiddleware.js
-- server.js
-- .env
-- .env.example
-- .gitignore
-- package.json
-- README.md
 
 ## Installation
 
-1. Clone the repository.
-2. Install dependencies:
+1. Clone the repository:
+
+   git clone YOUR_GITHUB_REPOSITORY_URL
+
+2. Navigate to the project folder:
+
+   cd task-management-system
+
+3. Install dependencies:
 
    npm install
 
-3. Create a `.env` file in the project root.
-
-4. Add the following configuration:
+4. Create a `.env` file and add:
 
    PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/task-management-system
+   MONGO_URI=your_mongodb_connection_string
 
 5. Start the development server:
 
    npm run dev
-
-The API will run at:
-
-http://localhost:5000
 
 ## API Endpoints
 
@@ -75,50 +54,35 @@ http://localhost:5000
 | GET | / | Welcome message |
 | POST | /api/tasks | Create a task |
 | GET | /api/tasks | Get all tasks |
-| GET | /api/tasks/:id | Get a task by ID |
+| GET | /api/tasks/:id | Get task by ID |
 | PATCH | /api/tasks/:id | Update a task |
 | DELETE | /api/tasks/:id | Delete a task |
 | GET | /api/tasks/stats | Get task statistics |
 
-## Task Fields
+## Query Parameters
 
-- title: Required string
-- description: Optional string
-- status: Pending, In Progress, Completed
-- priority: Low, Medium, High
-- dueDate: Optional date
-- createdAt: Automatically generated
-- updatedAt: Automatically updated
+- status: Filter by task status
+- priority: Filter by task priority
+- search: Search tasks by title
+- sortBy: Sort by createdAt or dueDate
+- order: asc or desc
 
-## Filtering, Searching and Sorting
+## Task Status
 
-Examples:
+- Pending
+- In Progress
+- Completed
 
-Filter by status:
-GET /api/tasks?status=Pending
+## Task Priority
 
-Filter by priority:
-GET /api/tasks?priority=High
+- Low
+- Medium
+- High
 
-Search by title:
-GET /api/tasks?search=Project
+## Deployment
 
-Sort by creation date:
-GET /api/tasks?sortBy=createdAt&order=desc
-
-Sort by due date:
-GET /api/tasks?sortBy=dueDate&order=asc
-
-## Task Statistics
-
-GET /api/tasks/stats
-
-Returns the total number of tasks and the count of tasks in each status.
-
-## Error Handling
-
-The API handles invalid task IDs, missing tasks, validation errors, and unknown routes.
+Live API: https://task-management-system-api-e5b2.onrender.com
 
 ## AI Assistance
 
-AI tools were used as learning assistance during development and debugging. The implementation was reviewed and tested during development.
+AI tools were used as learning assistance during development. The code was reviewed and tested as part of the project implementation.
