@@ -119,10 +119,28 @@ const getTaskById = async (req, res) => {
     }
 };
 
-// @desc    Update a task
+// @desc    Update an existing task
 // @route   PATCH /api/tasks/:id
 const updateTask = async (req, res) => {
     try {
+        const { title, dueDate } = req.body;
+
+        // Prevent empty task titles
+        if (title !== undefined && !title.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Task title cannot be empty"
+            });
+        }
+
+        // Validate due date if provided
+        if (dueDate && isNaN(Date.parse(dueDate))) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide a valid due date"
+            });
+        }
+
         const task = await Task.findByIdAndUpdate(
             req.params.id,
             req.body,
