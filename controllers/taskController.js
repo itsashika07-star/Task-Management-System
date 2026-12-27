@@ -3,237 +3,204 @@ const Task = require("../models/taskModel");
 
 // @desc    Create a new task
 // @route   POST /api/tasks
-// @desc    Create a new task
-// @route   POST /api/tasks
-const createTask = async (req, res) => {
+const createTask = async (req, res, next) => {
     try {
         const { title, description, status, priority, dueDate } = req.body;
 
-        // Check whether title is provided
         if (!title || !title.trim()) {
             return res.status(400).json({
-                success: false,
                 message: "Task title is required"
             });
         }
 
-        // Validate due date if provided
         if (dueDate && isNaN(Date.parse(dueDate))) {
             return res.status(400).json({
-                success: false,
                 message: "Please provide a valid due date"
             });
         }
 
         const task = await Task.create({
+            user: req.user._id,
             title,
             description,
             status,
             priority,
-            dueDate
+            dueDate: dueDate || undefined
         });
 
         res.status(201).json({
-            success: true,
             message: "Task created successfully",
-            data: task
+            task
         });
-
     } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: error.message
-        });
+        next(error);
     }
 };
-const getAllTasks = async (req, res) => {
+
+// @desc    Get all tasks belonging to logged-in user
+// @route   GET /api/tasks
+const getAllTasks = async (req, res, next) => {
     try {
-        const filter = {};
+        const { status, priority, search, sortBy, order } = req.query;
 
-        // Filter by status
-        if (req.query.status) {
-            filter.status = req.query.status;
+        const filter = {
+            user: req.user._id
+        };
+
+        if (status) {
+            filter.status = status;
         }
 
-        // Filter by priority
-        if (req.query.priority) {
-            filter.priority = req.query.priority;
+        if (priority) {
+            filter.priority = priority;
         }
 
-        // Search by title
-        if (req.query.search) {
+        if (search) {
             filter.title = {
-                $regex: req.query.search,
+                $regex: search,
                 $options: "i"
             };
         }
 
-        // Sort by creation date or due date
-        const sortBy = ["createdAt", "dueDate"].includes(req.query.sortBy)
-            ? req.query.sortBy
+        const sortField = ["createdAt", "dueDate"].includes(sortBy)
+            ? sortBy
             : "createdAt";
 
-        const order = req.query.order === "asc" ? 1 : -1;
+        const sortOrder = order === "asc" ? 1 : -1;
 
         const tasks = await Task.find(filter).sort({
-            [sortBy]: order
+            [sortField]: sortOrder
         });
 
         res.status(200).json({
-            success: true,
             count: tasks.length,
-            data: tasks
+            tasks
         });
-
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        next(error);
     }
 };
 
-// @desc    Get a single task by ID
+// @desc    Get a single task belonging to logged-in user
 // @route   GET /api/tasks/:id
-const getTaskById = async (req, res) => {
+const getTaskById = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findOne({
+            _id: req.params.id,
+            user: req.user._id
+        });
 
         if (!task) {
             return res.status(404).json({
-                success: false,
                 message: "Task not found"
             });
         }
 
-        res.status(200).json({
-            success: true,
-            data: task
-        });
-
+        res.status(200).json(task);
     } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: "Invalid task ID"
-        });
+        next(error);
     }
 };
 
-// @desc    Update an existing task
+// @desc    Update a task belonging to logged-in user
 // @route   PATCH /api/tasks/:id
-const updateTask = async (req, res) => {
+const updateTask = async (req, res, next) => {
     try {
         const { title, dueDate } = req.body;
 
-        // Prevent empty task titles
         if (title !== undefined && !title.trim()) {
             return res.status(400).json({
-                success: false,
                 message: "Task title cannot be empty"
             });
         }
 
-        // Validate due date if provided
         if (dueDate && isNaN(Date.parse(dueDate))) {
             return res.status(400).json({
-                success: false,
                 message: "Please provide a valid due date"
             });
         }
 
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
+        const task = await Task.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user._id
+            },
             req.body,
             {
-                returnDocument: "after",
+                new: true,
                 runValidators: true
             }
         );
 
         if (!task) {
             return res.status(404).json({
-                success: false,
                 message: "Task not found"
             });
         }
 
         res.status(200).json({
-            success: true,
             message: "Task updated successfully",
-            data: task
+            task
         });
-
     } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: error.message
-        });
+        next(error);
     }
 };
 
-// @desc    Delete a task
+// @desc    Delete a task belonging to logged-in user
 // @route   DELETE /api/tasks/:id
-const deleteTask = async (req, res) => {
+const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user._id
+        });
 
         if (!task) {
             return res.status(404).json({
-                success: false,
                 message: "Task not found"
             });
         }
 
         res.status(200).json({
-            success: true,
             message: "Task deleted successfully"
         });
-
     } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: "Invalid task ID"
-        });
+        next(error);
     }
 };
 
-// @desc    Get task statistics
+// @desc    Get task statistics for logged-in user
 // @route   GET /api/tasks/stats
-const getTaskStats = async (req, res) => {
+const getTaskStats = async (req, res, next) => {
     try {
-        const totalTasks = await Task.countDocuments();
+        const userId = req.user._id;
 
-        const pendingTasks = await Task.countDocuments({
+        const total = await Task.countDocuments({ user: userId });
+        const pending = await Task.countDocuments({
+            user: userId,
             status: "Pending"
         });
-
-        const inProgressTasks = await Task.countDocuments({
+        const inProgress = await Task.countDocuments({
+            user: userId,
             status: "In Progress"
         });
-
-        const completedTasks = await Task.countDocuments({
+        const completed = await Task.countDocuments({
+            user: userId,
             status: "Completed"
         });
 
         res.status(200).json({
-            success: true,
-            data: {
-                totalTasks,
-                pendingTasks,
-                inProgressTasks,
-                completedTasks
-            }
+            total,
+            pending,
+            inProgress,
+            completed
         });
-
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        next(error);
     }
 };
 
-// Export all controller functions
 module.exports = {
     createTask,
     getAllTasks,

@@ -1,6 +1,5 @@
 
 const express = require("express");
-
 const router = express.Router();
 
 const {
@@ -12,22 +11,20 @@ const {
     getTaskStats
 } = require("../controllers/taskController");
 
-// Create a new task
+const { protect } = require("../middleware/authMiddleware");
+
+// Protect all task routes
+router.use(protect);
+
+// Task routes
 router.post("/", createTask);
-
-// Get task statistics
-router.get("/stats", getTaskStats);
-
-// Get all tasks with filters and sorting
 router.get("/", getAllTasks);
 
-// Get a single task by ID
+// Keep stats before /:id
+router.get("/stats", getTaskStats);
+
 router.get("/:id", getTaskById);
-
-// Update a task
 router.patch("/:id", updateTask);
-
-// Delete a task
 router.delete("/:id", deleteTask);
 
 module.exports = router;

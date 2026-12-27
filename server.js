@@ -1,17 +1,24 @@
 
 const express = require("express");
 const dotenv = require("dotenv");
+const cors = require("cors");
 
 const connectDB = require("./config/db");
-const taskRoutes = require("./routes/taskRoutes");
 
-const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+const taskRoutes = require("./routes/taskRoutes");
+const authRoutes = require("./routes/authRoutes");
+
+const {
+    notFound,
+    errorHandler
+} = require("./middleware/errorMiddleware");
 
 dotenv.config();
 
 const app = express();
 
-// Middleware to read JSON data
+// Middleware
+app.use(cors());
 app.use(express.json());
 
 // Welcome route
@@ -22,13 +29,12 @@ app.get("/", (req, res) => {
     });
 });
 
-// Task routes
+// API routes
+app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
-// Handle unknown routes
+// Error handling middleware
 app.use(notFound);
-
-// Handle application errors
 app.use(errorHandler);
 
 // Start server
