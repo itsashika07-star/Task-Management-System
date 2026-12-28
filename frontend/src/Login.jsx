@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://task-management-system-api-e5b2.onrender.com/api/auth";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -48,6 +47,7 @@ function Login() {
     return (
         <div className="auth-container">
             <div className="auth-card">
+
                 <h1>TaskFlow<span>.</span></h1>
 
                 <p className="auth-subtitle">
@@ -56,27 +56,27 @@ function Login() {
 
                 <form onSubmit={handleLogin}>
                     <label>Email Address</label>
+
                     <input
                         type="email"
                         placeholder="Enter your email"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={e => setEmail(e.target.value)}
                         required
                     />
 
                     <label>Password</label>
+
                     <input
                         type="password"
                         placeholder="Enter your password"
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={e => setPassword(e.target.value)}
                         required
                     />
 
                     {error && (
-                        <p className="error-message">
-                            {error}
-                        </p>
+                        <p className="error-message">{error}</p>
                     )}
 
                     <button
@@ -90,16 +90,9 @@ function Login() {
 
                 <p className="auth-footer">
                     Don't have an account?{" "}
-                    <Link
-                        to="/register"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            navigate("/register", { replace: true });
-                        }}
-                    >
-                        Register
-                    </Link>
+                    <Link to="/register">Register</Link>
                 </p>
+
             </div>
         </div>
     );

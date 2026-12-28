@@ -10,7 +10,7 @@ import Login from "./Login";
 import Register from "./Register";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api/tasks";
+const API_URL = "https://task-management-system-api-e5b2.onrender.com/api/tasks";
 
 // Protected Route
 function ProtectedRoute({ children }) {

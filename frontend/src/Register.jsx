@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://task-management-system-api-e5b2.onrender.com/api/auth";
 
 function Register() {
     const [name, setName] = useState("");
@@ -71,6 +70,7 @@ function Register() {
     return (
         <div className="auth-container">
             <div className="auth-card">
+
                 <h1>TaskFlow<span>.</span></h1>
 
                 <p className="auth-subtitle">
@@ -78,7 +78,9 @@ function Register() {
                 </p>
 
                 <form onSubmit={handleRegister}>
+
                     <label>Full Name</label>
+
                     <input
                         type="text"
                         placeholder="Enter your full name"
@@ -88,6 +90,7 @@ function Register() {
                     />
 
                     <label>Email Address</label>
+
                     <input
                         type="email"
                         placeholder="Enter your email"
@@ -97,6 +100,7 @@ function Register() {
                     />
 
                     <label>Password</label>
+
                     <input
                         type="password"
                         placeholder="Minimum 6 characters"
@@ -107,6 +111,7 @@ function Register() {
                     />
 
                     <label>Confirm Password</label>
+
                     <input
                         type="password"
                         placeholder="Re-enter your password"
@@ -130,6 +135,7 @@ function Register() {
                     >
                         {loading ? "Creating Account..." : "Register"}
                     </button>
+
                 </form>
 
                 <p className="auth-footer">
@@ -144,6 +150,7 @@ function Register() {
                         Login
                     </Link>
                 </p>
+
             </div>
         </div>
     );
