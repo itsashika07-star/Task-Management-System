@@ -1,95 +1,86 @@
-# Task Management System API
+# 🚀 TaskFlow – Task Management System
 
-A RESTful Task Management System built using **Node.js, Express.js, MongoDB, and Mongoose**. This project allows users to create, retrieve, update, delete, search, filter, and sort tasks through REST API endpoints.
+A full-stack Task Management System built using React, Node.js, Express.js, and MongoDB. TaskFlow allows users to securely manage their daily tasks with authentication, task tracking, filtering, and priority management.
 
-The application is deployed on Render and uses MongoDB Atlas for database management.
+## 🌐 Live Demo
 
-## Project Overview
+**Frontend:** https://taskflow-frontend-riw6.onrender.com
 
-The Task Management System API provides a structured backend solution for managing daily tasks and tracking their progress.
+**Backend API:** https://task-management-system-api-e5b2.onrender.com
 
-Each task contains information such as its title, description, status, priority, and due date. The API also provides task statistics to help monitor overall task progress.
+## ✨ Features
 
-## Features
+- User Registration and Login
+- JWT-based Authentication
+- Secure, User-specific Task Management
+- Create, View, Update and Delete Tasks
+- Task Status Management
+- Task Priority Management
+- Search Tasks by Title
+- Filter Tasks by Status and Priority
+- Sort Tasks
+- Task Statistics and Progress Overview
+- MongoDB Database Integration
+- Responsive React Frontend
 
-- Create new tasks.
-- Retrieve all available tasks.
-- Retrieve a specific task using its ID.
-- Update existing task details.
-- Delete tasks.
-- Filter tasks by status.
-- Filter tasks by priority.
-- Search tasks by title.
-- Sort tasks by creation date and due date.
-- View task statistics.
-- Validate task inputs.
-- Handle invalid routes and API errors.
-- Store task information in MongoDB.
+## 🛠️ Technologies Used
 
-## Technologies Used
+**Frontend**
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- React Router
 
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime environment |
-| Express.js | Backend framework |
-| MongoDB Atlas | Cloud database |
-| Mongoose | MongoDB object data modelling |
-| dotenv | Environment variable management |
-| Nodemon | Automatic server restart during development |
-| Postman | API testing |
-| Git & GitHub | Version control and project hosting |
-| Render | API deployment |
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
 
-## Project Structure
+**Deployment**
+- Render
+- MongoDB Atlas
+- GitHub
+
+## 📁 Project Structure
 
 ```text
-task-management-system/
+Task-Management-System/
 │
 ├── config/
 │   └── db.js
 │
 ├── controllers/
+│   ├── authController.js
 │   └── taskController.js
 │
 ├── middleware/
+│   ├── authMiddleware.js
 │   └── errorMiddleware.js
 │
 ├── models/
+│   ├── userModel.js
 │   └── taskModel.js
 │
 ├── routes/
+│   ├── authRoutes.js
 │   └── taskRoutes.js
 │
-├── .env
+├── frontend/
+│   └── src/
+│
+├── server.js
 ├── .env.example
 ├── .gitignore
 ├── package.json
-├── package-lock.json
-├── server.js
-├── README.md
-└── Task-Management-System.postman_collection.json
+└── README.md
 ```
 
-## Task Data Structure
-
-Each task contains the following fields:
-
-| Field | Data Type | Description |
-|---|---|---|
-| _id | ObjectId | Automatically generated task ID |
-| title | String | Required task title |
-| description | String | Optional task description |
-| status | String | Pending, In Progress, or Completed |
-| priority | String | Low, Medium, or High |
-| dueDate | Date | Optional task deadline |
-| createdAt | Date | Automatically generated creation date |
-| updatedAt | Date | Automatically updated modification date |
-
-**Default values:**
-- Status: Pending
-- Priority: Medium
-
-## Installation and Setup
+## ⚙️ Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -103,7 +94,7 @@ git clone https://github.com/itsashika07-star/Task-Management-System.git
 cd Task-Management-System
 ```
 
-### 3. Install Dependencies
+### 3. Install Backend Dependencies
 
 ```bash
 npm install
@@ -111,232 +102,90 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the root directory.
-
-Add the following configuration:
+Create a `.env` file in the project root.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
 ```
 
-Replace `your_mongodb_connection_string` with your MongoDB connection URI.
+Never upload your actual `.env` file or secrets to GitHub.
 
-**Important:** Never upload your `.env` file or database credentials to GitHub.
-
-### 5. Start the Development Server
+### 5. Start the Backend
 
 ```bash
 npm run dev
 ```
 
-To start the application normally:
+Backend runs at:
+
+`http://localhost:5000`
+
+### 6. Install Frontend Dependencies
+
+Open another terminal:
 
 ```bash
-npm start
+cd frontend
+npm install
 ```
 
-The local server will run at:
+### 7. Start the Frontend
 
-```text
-http://localhost:5000
+```bash
+npm run dev
 ```
 
-## API Endpoints
+Frontend runs at:
 
-**Base URL (Live):**
+`http://localhost:5173`
 
-https://task-management-system-api-e5b2.onrender.com
+## 🔗 API Endpoints
+
+### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Check API status |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+
+### Task Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Get all user tasks |
 | POST | `/api/tasks` | Create a new task |
-| GET | `/api/tasks` | Retrieve all tasks |
-| GET | `/api/tasks/:id` | Retrieve a task by ID |
+| GET | `/api/tasks/:id` | Get a single task |
 | PATCH | `/api/tasks/:id` | Update a task |
 | DELETE | `/api/tasks/:id` | Delete a task |
-| GET | `/api/tasks/stats` | Retrieve task statistics |
+| GET | `/api/tasks/stats` | Get task statistics |
 
-## API Usage Examples
+**Note:** Task endpoints require a valid JWT Bearer token.
 
-### 1. Create a Task
+## 📌 Task Attributes
 
-**POST** `/api/tasks`
+- Title
+- Description
+- Status: Pending, In Progress, Completed
+- Priority: Low, Medium, High
+- Due Date
+- Created At
+- Updated At
 
-Request body:
+## 🔐 Security
 
-```json
-{
-  "title": "Complete MCA Project",
-  "description": "Finish the Task Management System assignment",
-  "status": "Pending",
-  "priority": "High",
-  "dueDate": "2027-01-15"
-}
-```
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected task management routes.
+- User-specific task access.
+- Environment variables for sensitive configuration.
 
-### 2. Retrieve All Tasks
+## 🚀 Deployment
 
-**GET** `/api/tasks`
+The frontend and backend are deployed using Render. MongoDB Atlas is used for cloud database storage.
 
-### 3. Retrieve a Specific Task
-
-**GET** `/api/tasks/:id`
-
-Replace `:id` with the actual MongoDB task ID.
-
-### 4. Update a Task
-
-**PATCH** `/api/tasks/:id`
-
-Request body:
-
-```json
-{
-  "status": "In Progress",
-  "priority": "Medium"
-}
-```
-
-### 5. Delete a Task
-
-**DELETE** `/api/tasks/:id`
-
-### 6. Filter Tasks by Status
-
-**GET** `/api/tasks?status=Pending`
-
-Available status values:
-- Pending
-- In Progress
-- Completed
-
-### 7. Filter Tasks by Priority
-
-**GET** `/api/tasks?priority=High`
-
-Available priority values:
-- Low
-- Medium
-- High
-
-### 8. Search Tasks by Title
-
-**GET** `/api/tasks?search=Project`
-
-### 9. Sort Tasks by Creation Date
-
-**GET** `/api/tasks?sortBy=createdAt&order=desc`
-
-### 10. Sort Tasks by Due Date
-
-**GET** `/api/tasks?sortBy=dueDate&order=asc`
-
-### 11. Combine Filters
-
-**GET** `/api/tasks?status=Pending&priority=High`
-
-### 12. Retrieve Task Statistics
-
-**GET** `/api/tasks/stats`
-
-The statistics endpoint provides:
-- Total number of tasks.
-- Number of pending tasks.
-- Number of tasks in progress.
-- Number of completed tasks.
-
-## Error Handling and Validation
-
-The API includes validation and error-handling mechanisms to ensure reliable operation.
-
-Examples include:
-
-- Task title is required.
-- Invalid status values are rejected.
-- Invalid priority values are rejected.
-- Invalid task IDs are handled.
-- Requests to unavailable routes return a 404 response.
-- Server errors are handled through centralized error middleware.
-
-### HTTP Status Codes
-
-| Status Code | Meaning |
-|---|---|
-| 200 | OK – Request successful |
-| 201 | Created – Task created successfully |
-| 400 | Bad Request – Invalid input |
-| 404 | Not Found – Resource or route not found |
-| 500 | Internal Server Error |
-
-## API Testing Using Postman
-
-The API endpoints were tested using Postman.
-
-The exported Postman collection is included in this repository:
-
-`Task-Management-System.postman_collection.json`
-
-The collection contains 12 requests covering:
-
-- Task creation.
-- Retrieving all tasks.
-- Retrieving individual tasks.
-- Updating tasks.
-- Deleting tasks.
-- Task statistics.
-- Status filtering.
-- Priority filtering.
-- Title searching.
-- Sorting by creation date.
-- Sorting by due date.
-- Combined filtering.
-
-The API was tested with successful responses and validation-error scenarios.
-
-## Live Deployment
-
-The backend API is deployed using **Render**.
-
-**Live API URL:**
-
-https://task-management-system-api-e5b2.onrender.com
-
-The application connects to MongoDB Atlas for cloud database storage.
-
-You can test the live API using the base URL and endpoints listed above.
-
-*Note: The Render free service may take some time to respond when waking up after inactivity.*
-
-## Version Control
-
-The project is maintained using Git and GitHub.
-
-**GitHub Repository:**
-
-https://github.com/itsashika07-star/Task-Management-System
-
-## Learning Outcomes
-
-Through this project, the following concepts were implemented and practised:
-
-- Building RESTful APIs using Express.js.
-- Connecting Node.js applications with MongoDB.
-- Creating database schemas and models using Mongoose.
-- Implementing CRUD operations.
-- Working with API routes and controllers.
-- Implementing query parameters for filtering and searching.
-- Handling validation and errors.
-- Testing APIs using Postman.
-- Deploying a backend application using Render.
-- Managing source code using Git and GitHub.
-
-## AI Assistance Acknowledgement
-
-AI tools were used as learning and development assistance during the project for understanding concepts, debugging errors, and improving code structure. The implementation and testing process was reviewed and performed as part of the project development.
-
-## Author
+## 👩‍💻 Author
 
 **S R Ashika**
 
@@ -344,5 +193,4 @@ GitHub: https://github.com/itsashika07-star
 
 ---
 
-**Project:** Task Management System API  
-**Technologies:** Node.js, Express.js, MongoDB, Mongoose
+⭐ If you find this project useful, feel free to explore the repository!
